@@ -20,11 +20,60 @@ vector<string> split(string fila);
 int main() {
 	vector <Playlist*> playlists;
 	vector <Song*> canciones;
+	int selInicial = 0;
+	cout << "Ejercios\n1. Spotiflow++\n2. NO MAS LABS DE 1 - 5\n";
+	selInicial = validarSeleccion(1, 2);
+	if (selInicial == 2) {
+		cout << "\n\n PORFINNNNN \n\n";
+		return 0;
+	}
 	int selMenu = 0;
 	while (selMenu != 15) {
-		selMenu = selMenu();
+		selMenu = menu();
+		
+		string nombre;
+		switch (selMenu) {
+		case 1:
+			cin >> nombre;
+			playlists.push_back(new Playlist(nombre));
+			cout << "\nPlaylist creada!\n";
+			break;
+		case 2:
+
+			break;
+		case 3:
+			break;
+		case 4:
+			break;
+		case 5:
+			break;
+		case 6:
+			break;
+		case 7:
+			break;
+		case 8:
+			break;
+		case 9:
+			break;
+		case 10:
+			break;
+		case 11:
+			break;
+		case 12:
+			break;
+		case 13:
+			break;
+		case 14:
+			break;
+		case 15:
+			cout << "\nGracias por usar! Hasta nunca lab de progra :D\n"
+			break;
+		}
 	}
 }
+
+
+
 int menu() {
 	cout << "1. Crear Playlist\n2. Crear Canción\n" <<
 		"\n3. Guardar Playlist\n4. CargarPlaylist\n5. Eliminar Playlsit\n6. Agregar Canción al Playlist" <<

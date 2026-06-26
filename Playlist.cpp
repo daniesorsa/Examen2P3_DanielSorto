@@ -1,5 +1,6 @@
 #include "Playlist.h"
 #include <iostream>
+#include <fstream>
 using namespace std;
 Playlist::Playlist() {
 
@@ -16,10 +17,16 @@ Playlist::Playlist(string Ptitle) {
 
 void Playlist::guardarPlaylist() {
 	// GUARDAR BINARIO
+	ofstream archivo("playlist.uwu", ios::binary | ios::out);
+	
+	archivo.close();
 }
 
 Playlist* Playlist::cargarPlaylists() {
 	// CARGAR BINARIO
+	ifstream archivo("playlist.uwu", ios::binary | ios::out);
+	
+	archivo.close();
 }
 
 void Playlist::reproducirPlaylist() {
