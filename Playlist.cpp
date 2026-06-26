@@ -14,7 +14,10 @@ Playlist::Playlist(string Ptitle) {
 void Playlist::guardarPlaylist() {
 	// GUARDAR BINARIO
 	ofstream archivo("playlist.ojoconcaboverde", ios::binary | ios::out);
-	
+	//
+	//
+	//
+	//
 	archivo.close();
 }
 
@@ -23,6 +26,8 @@ Playlist* Playlist::cargarPlaylists() {
 	ifstream archivo("playlist.ojoconcaboverde", ios::binary | ios::out);
 	
 	archivo.close();
+	Playlist* p = new Playlist();
+	return p;
 }
 
 void Playlist::reproducirPlaylist() {
@@ -35,7 +40,7 @@ void Playlist::mostrarPlaylist() {
 	int contador = 0;
 	for (Song* s : songs) {
 		cout << "Cancion #" << contador << endl;
-		s->mostrarDescripcion();
+		cout << s->mostrarDescripcion();
 	}
 }
 

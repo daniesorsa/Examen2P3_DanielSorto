@@ -1,0 +1,11 @@
+﻿  Main.cpp
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(81,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(98,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(109,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(117,52): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(128,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(131,52): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(141,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(151,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\Main.cpp(161,53): warning C4267: 'argument': conversion from 'size_t' to 'int', possible loss of data
+  Examen2P3_DanielSorto.vcxproj -> C:\Users\sorto\Desktop\ex\Examen2P3_DanielSorto\x64\Debug\Examen2P3_DanielSorto.exe
