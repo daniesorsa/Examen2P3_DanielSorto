@@ -7,6 +7,7 @@ class Playlist {
 public:
 	Playlist();
 	Playlist(std::string Ptitle);
+	Playlist(std::string Ptitle, std::vector<Song*> songs);
 	void guardarPlaylist();
 	Playlist* cargarPlaylists();
 	void reproducirPlaylist();
