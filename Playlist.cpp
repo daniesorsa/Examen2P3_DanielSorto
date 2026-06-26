@@ -6,25 +6,21 @@ Playlist::Playlist() {
 
 }
 
-Playlist::Playlist(string Ptitle, vector<Song*> songs) {
-	this->Ptitle = Ptitle;
-	this->songs = songs;
-}
-
 Playlist::Playlist(string Ptitle) {
 	this->Ptitle = Ptitle;
 }
 
+
 void Playlist::guardarPlaylist() {
 	// GUARDAR BINARIO
-	ofstream archivo("playlist.uwu", ios::binary | ios::out);
+	ofstream archivo("playlist.ojoconcaboverde", ios::binary | ios::out);
 	
 	archivo.close();
 }
 
 Playlist* Playlist::cargarPlaylists() {
 	// CARGAR BINARIO
-	ifstream archivo("playlist.uwu", ios::binary | ios::out);
+	ifstream archivo("playlist.ojoconcaboverde", ios::binary | ios::out);
 	
 	archivo.close();
 }
@@ -35,6 +31,7 @@ void Playlist::reproducirPlaylist() {
 }
 
 void Playlist::mostrarPlaylist() {
+	cout << "\nCanciones Existentes en este PLaylist:\n";
 	int contador = 0;
 	for (Song* s : songs) {
 		cout << "Cancion #" << contador << endl;
@@ -47,6 +44,7 @@ void Playlist::agregarCancion(Song* s) {
 }
 
 void Playlist::quitarCancion(int indice) {
+	delete songs.at(indice);
 	songs.erase(songs.begin() + indice);
 }
 

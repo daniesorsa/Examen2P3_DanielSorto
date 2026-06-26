@@ -1,6 +1,7 @@
 #include "Playlist.h"
 #include "Song.h"
 #include <iostream>
+#include <fstream>
 #include <sstream>
 #include <string>
 using namespace std;
@@ -11,6 +12,14 @@ bool listaVacia(vector<TipoDeDato>& lista) {
 		return true;
 	}
 	return false;
+}
+void imprimirPl(vector<Playlist*> playlists) {
+	cout << "\nPlaylists Existentes:\n";
+	int contador = 0;
+	for (Playlist* p : playlists) {
+		cout << "Playlist No. " << contador << ": " << p->getPtitle() << endl;
+		contador++;
+	}
 }
 int menu();
 int validarSeleccion(int min, int max);
@@ -32,41 +41,119 @@ int main() {
 		selMenu = menu();
 		
 		string nombre;
+		string artista;
+		string genero;
+		double duracion;
+
+		int selPlaylist = 0;
+		int selCancion = 0;
+		int contador = 1;
+		
 		switch (selMenu) {
-		case 1:
+		case 1: // crear playlist
+			cout << "Ingrese titulo de su playlist: ";
 			cin >> nombre;
 			playlists.push_back(new Playlist(nombre));
 			cout << "\nPlaylist creada!\n";
 			break;
-		case 2:
-
+		case 2: // crear cancion
+			cout << "Ingrese titulo de la canción: ";
+			cin >> nombre;
+			cout << "Ingrese artista de la canción: ";
+			cin >> artista;
+			cout << "Ingrese genero de la cancion: ";
+			cin >> genero;
+			cout << "Ingrese duración de la canción: ";
+			duracion = validarSeleccion(0);
+			canciones.push_back(new Song(nombre,artista,genero,duracion));
+			cout << "\nCanción Creada!\n";
 			break;
-		case 3:
+		case 3: // guardar pl
+			imprimirPl(playlists);
+			cout << "Playlist a guardar: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->guardarPlaylist();
+			cout << "\nPlaylist Guardada!\n";
 			break;
-		case 4:
+		case 4: // cargar pl
+			Playlist* p = new Playlist();
+			playlists.push_back(p->cargarPlaylists());
+			cout << "\nPlaylist Cargada!\n";
 			break;
-		case 5:
+		case 5: // eliminar pl
+			imprimirPl(playlists);
+			cout << "Playlist a eliminar: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->vaciar();
+			playlists.erase(playlists.begin() + selPlaylist);
+			cout << "\nPlaylist Eliminada!\n";
 			break;
-		case 6:
+		case 6: // agregar cancion a playlist
+			imprimirPl(playlists);
+			cout << "\n\nAgregar Canción a Playlist #: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			cout << "\nCanciones existentes:\n";
+			for (Song* s : canciones) {
+				cout << "\nCanción No. " << contador << ":\n";
+				s->mostrarDescripcion();
+				contador++;
+			}
+			cout << "Ingrese canción a agregar: ";
+			selCancion = validarSeleccion(1, canciones.size()) - 1;
+			playlists.at(selPlaylist)->agregarCancion(canciones.at(selCancion));
+			canciones.erase(canciones.begin() + selCancion);
+			cout << "\nCanción Agregada!\n";
+ 			break;
+		case 7: // Eliminar cancion de playlist
+			imprimirPl(playlists);
+			cout << "Eliminar cancion de la playlist #: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->mostrarPlaylist();
+			cout << "Ingrese canción a eliminar: ";
+			selCancion = validarSeleccion(1, canciones.size()) - 1;
+			playlists.at(selPlaylist)->quitarCancion(selCancion);
+			cout << "\nCanción Eliminada!\n";
 			break;
-		case 7:
+		case 8: // vaciar playlist
+			imprimirPl(playlists);
+			cout << "Vaciar playlist #: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->vaciar();
+			cout << "\nPlaylist vaciado!\n";
 			break;
-		case 8:
+		case 9: // Reproducir playlist
+			imprimirPl(playlists);
+			cout << "Vaciar playlist #: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->reproducirPlaylist();
+			cout << "\nPlaylist Reproducida!\n";
 			break;
-		case 9:
-			break;
-		case 10:
+		case 10: // ver playlist
+			imprimirPl(playlists);
+			cout << "Mostrar canciones del playlist #: ";
+			selPlaylist = validarSeleccion(1, playlists.size()) - 1;
+			playlists.at(selPlaylist)->mostrarPlaylist();
 			break;
 		case 11:
+			imprimirPl(playlists);
+			cout << endl;
 			break;
 		case 12:
+			cout << "\nCanciones existentes:\n";
+			for (Song* s : canciones) {
+				cout << "\nCanción No. " << contador << ":\n";
+				s->mostrarDescripcion();
+				contador++;
+			}
 			break;
 		case 13:
+
 			break;
 		case 14:
+
 			break;
 		case 15:
-			cout << "\nGracias por usar! Hasta nunca lab de progra :D\n"
+			cout << "\nGracias por usar! Hasta nunca lab de progra :D\n";
 			break;
 		}
 	}

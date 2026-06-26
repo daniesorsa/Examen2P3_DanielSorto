@@ -7,7 +7,7 @@ class Song {
 	int reproducciones;
 	double duracion;
 public:
-	Song(std::string nombre, std::string artista, std::string genero, int reproducciones, double duracion);
+	Song(std::string nombre, std::string artista, std::string genero, double duracion);
 	std::string mostrarDescripcion();
 	void reproducir();
 };
